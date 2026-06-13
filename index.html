@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국미니어처아트협회 (KMAA)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#b48e4b',
+                        primaryHover: '#9e7a41',
+                        secondary: '#111111', /* 컨퍼런스 느낌을 위해 더욱 다크하고 묵직한 컬러로 변경 */
+                        lightBg: '#fdfbf7',
+                        darkText: '#0f172a',
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background-image: linear-gradient(rgba(17, 17, 17, 0.8), rgba(17, 17, 17, 0.9)), url('https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-darkText bg-white flex flex-col min-h-screen selection:bg-primary selection:text-white">
+    <!-- Header / Navigation -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 md:h-24">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <img src="KMA_로고.png" alt="한국미니어처아트협회 로고" class="h-10 md:h-14 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div style="display: none;">
+                            <h1 class="font-black text-2xl md:text-3xl text-secondary tracking-tighter">한국미니어처아트협회</h1>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#about" class="text-secondary hover:text-primary font-bold text-lg transition-colors">협회소개</a>
+                    <a href="#certification" class="text-secondary hover:text-primary font-bold text-lg transition-colors">자격증 안내</a>
+                    <a href="#education" class="text-secondary hover:text-primary font-bold text-lg transition-colors">기관 출강</a>
+                    <a href="#portfolio" class="text-secondary hover:text-primary font-bold text-lg transition-colors">활동 마당</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden md:inline-flex items-center justify-center px-6 py-3 border border-secondary text-base font-bold rounded-none text-secondary hover:bg-secondary hover:text-white transition-all">
+                        출강 문의하기
+                    </a>
+                    <button type="button" id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 text-secondary hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-secondary text-white border-t border-gray-800 absolute w-full">
+            <div class="px-4 pt-4 pb-6 space-y-2">
+                <a href="#about" class="block px-3 py-4 text-xl font-bold border-b border-gray-800">협회소개</a>
+                <a href="#certification" class="block px-3 py-4 text-xl font-bold border-b border-gray-800">자격증 안내</a>
+                <a href="#education" class="block px-3 py-4 text-xl font-bold border-b border-gray-800">기관 출강</a>
+                <a href="#portfolio" class="block px-3 py-4 text-xl font-bold border-b border-gray-800">활동 마당</a>
+                <a href="#contact" class="block px-3 py-4 mt-4 text-center text-lg font-bold text-secondary bg-primary">출강 문의하기</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern min-h-[85vh] flex flex-col justify-center px-4 relative overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10 relative">
+            <div class="fade-in max-w-5xl">
+                <div class="inline-block py-1.5 px-4 bg-primary text-secondary text-sm md:text-base font-bold mb-6">
+                    공식 인증 미니어처 교육 기관
+                </div>
+                <h2 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-[1.1] tracking-tighter break-keep">
+                    작은 세상 속에 담는 <br />
+                    <span class="text-primary">무한한 가치</span>
+                </h2>
+                <p class="text-lg md:text-2xl text-gray-300 mb-12 font-medium max-w-2xl leading-relaxed break-keep">
+                    체계적인 교육 시스템과 검증된 강사진을 통해 수준 높은 미니어처 예술 교육과 민간자격증 과정을 제공합니다
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#certification" class="px-8 py-4 text-lg font-bold text-secondary bg-white hover:bg-primary hover:text-white transition-colors text-center inline-flex items-center justify-center gap-2">
+                        자격증 과정 보기 <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 text-lg font-bold text-white border-2 border-white hover:bg-white hover:text-secondary transition-colors text-center inline-flex items-center justify-center gap-2">
+                        출강 포트폴리오 <i class="fa-solid fa-image"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Tape (컨퍼런스 스타일 띠배너) -->
+    <div class="bg-primary py-4 overflow-hidden flex whitespace-nowrap border-y-4 border-secondary">
+        <div class="animate-marquee flex gap-8 items-center">
+            <span class="text-2xl font-black text-secondary tracking-tighter">한국미니어처아트협회</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">정식 등록 민간자격증</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">기관/학교 출강</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">맞춤형 교육 프로그램</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">한국미니어처아트협회</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">정식 등록 민간자격증</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">기관/학교 출강</span>
+            <i class="fa-solid fa-star text-secondary text-sm"></i>
+            <span class="text-2xl font-black text-secondary tracking-tighter">맞춤형 교육 프로그램</span>
+        </div>
+    </div>
+
+    <!-- Big Stats / Intro -->
+    <section class="py-20 bg-secondary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 tracking-tighter leading-tight break-keep">
+                        미니어처 교육의 <br/><span class="text-primary">새로운 기준</span>을 제시합니다
+                    </h2>
+                </div>
+                <div class="grid grid-cols-2 gap-8 border-l border-gray-700 pl-8 md:pl-12">
+                    <div>
+                        <p class="text-primary font-black text-5xl mb-2">01</p>
+                        <p class="text-xl font-bold mb-1">정식 등록 민간자격증</p>
+                        <p class="text-gray-400 text-sm">한국직업능력개발원 등록</p>
+                    </div>
+                    <div>
+                        <p class="text-primary font-black text-5xl mb-2">02</p>
+                        <p class="text-xl font-bold mb-1">기관/학교 출강</p>
+                        <p class="text-gray-400 text-sm">대상별 맞춤형 교육</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Business Areas -->
+    <section id="about" class="py-24 bg-lightBg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div class="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between border-b-4 border-secondary pb-8">
+                <h2 class="text-4xl md:text-6xl font-black text-secondary tracking-tighter">주요 사업 안내</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+                <!-- Area 1 -->
+                <div class="group border-t-2 border-gray-200 pt-8 hover:border-primary transition-colors">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-3xl md:text-4xl font-black text-secondary tracking-tighter group-hover:text-primary transition-colors">민간자격증 운영</h3>
+                        <span class="text-2xl font-black text-gray-300">01</span>
+                    </div>
+                    <p class="text-lg text-gray-600 leading-relaxed font-medium">
+                        초·중·고 방과후 강사, 공방 창업 등 전문가 양성을 위한 공신력 있는 미니어처 아트 자격증 과정을 운영합니다.
+                    </p>
+                </div>
+
+                <!-- Area 2 -->
+                <div class="group border-t-2 border-gray-200 pt-8 hover:border-primary transition-colors">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-3xl md:text-4xl font-black text-secondary tracking-tighter group-hover:text-primary transition-colors">일자리 연계</h3>
+                        <span class="text-2xl font-black text-gray-300">02</span>
+                    </div>
+                    <p class="text-lg text-gray-600 leading-relaxed font-medium">
+                        자격증 취득 후 방과후학교, 문화센터 강사 파견 및 개인 공방 창업 등 실질적인 일자리 창출을 적극 지원합니다.
+                    </p>
+                </div>
+
+                <!-- Area 3 -->
+                <div class="group border-t-2 border-secondary pt-8 relative">
+                    <div class="absolute -top-4 right-0 bg-primary text-secondary text-sm font-bold px-3 py-1">BEST</div>
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-3xl md:text-4xl font-black text-secondary tracking-tighter">기관 및 기업 출강</h3>
+                        <span class="text-2xl font-black text-gray-300">03</span>
+                    </div>
+                    <p class="text-lg text-gray-600 leading-relaxed font-medium">
+                        학교 진로체험, 지자체 문화센터, 기업 워크샵 등 대상과 목적에 맞춘 맞춤형 미니어처 클래스를 제공합니다.
+                    </p>
+                </div>
+
+                <!-- Area 4 -->
+                <div class="group border-t-2 border-gray-200 pt-8 hover:border-primary transition-colors">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-3xl md:text-4xl font-black text-secondary tracking-tighter group-hover:text-primary transition-colors">주문제작 및 전시</h3>
+                        <span class="text-2xl font-black text-gray-300">04</span>
+                    </div>
+                    <p class="text-lg text-gray-600 leading-relaxed font-medium">
+                        특정 테마의 디오라마, 브랜드 홍보용 미니어처 소품 맞춤 제작 및 예술제/전시회 출품 활동을 진행합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certification Section -->
+    <section id="certification" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 w-full relative">
+                    <div class="absolute inset-0 bg-primary transform translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1606502973842-f64bc2786fe5?q=80&w=1000&auto=format&fit=crop" alt="미니어처 자격증 수업" class="relative z-10 w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="lg:w-1/2 w-full">
+                    <span class="bg-secondary text-white text-sm font-bold px-4 py-2 mb-6 inline-block">한국직업능력개발원 정식 등록</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-secondary mb-6 tracking-tighter leading-tight">미니어처 아트 지도사 자격증</h2>
+                    <p class="text-gray-600 mb-10 text-xl font-medium leading-relaxed break-keep">
+                        취미를 넘어 전문가로 도약하세요. 체계적인 커리큘럼을 통해 미니어처 제작 기법은 물론, 강사로서의 교수법까지 완벽하게 마스터할 수 있습니다.
+                    </p>
+                    
+                    <div class="space-y-6 mb-10 border-l-4 border-primary pl-6">
+                        <div>
+                            <strong class="block text-secondary text-2xl font-bold mb-1">전문적인 커리큘럼</strong>
+                            <span class="text-gray-600 text-base">점토, 목공, 레진 등 다양한 재료 활용법 및 디오라마 구성 마스터</span>
+                        </div>
+                        <div>
+                            <strong class="block text-secondary text-2xl font-bold mb-1">다양한 취업 진로</strong>
+                            <span class="text-gray-600 text-base">초중고 방과후학교 강사, 복지관/문화센터 전문 강사 활동</span>
+                        </div>
+                        <div>
+                            <strong class="block text-secondary text-2xl font-bold mb-1">창업 지원</strong>
+                            <span class="text-gray-600 text-base">개인 공방 창업 및 원데이 클래스 운영 노하우 전수</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showMessage('자격증 상세 커리큘럼 다운로드가 시작됩니다.')" class="bg-secondary text-white hover:bg-primary font-bold py-4 px-8 transition-colors flex items-center gap-3 text-lg group">
+                        커리큘럼 제안서 다운로드 <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Activity Gallery -->
+    <section id="portfolio" class="py-24 bg-secondary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-gray-800 pb-8 gap-6">
+                <h2 class="text-4xl md:text-6xl font-black tracking-tighter">협회 활동 및 작품 갤러리</h2>
+                <a href="#" class="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-lg font-bold">
+                    전체 보기 <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item 1 (Large) -->
+                <div class="group relative overflow-hidden bg-black lg:col-span-2 aspect-[16/9] lg:aspect-auto">
+                    <img src="대학교_떡볶이김밥붕어빵.jpg" alt="떡볶이 김밥 붕어빵 미니어처" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" onerror="this.src='https://images.unsplash.com/photo-1543886591-62df8cb23e4e?q=80&w=800&auto=format&fit=crop'">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black via-black/50 to-transparent">
+                        <span class="text-primary text-sm font-bold mb-2 block tracking-widest">작품 갤러리</span>
+                        <h4 class="text-white font-black text-2xl md:text-3xl">분식 세트 미니어처</h4>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="group relative overflow-hidden bg-black aspect-square lg:aspect-auto">
+                    <img src="미니어처 작품사진.jpg" alt="디저트 미니어처 작품" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" onerror="this.src='https://images.unsplash.com/photo-1582721619623-1d0b70c3cf6c?q=80&w=600&auto=format&fit=crop'">
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/50 to-transparent">
+                        <span class="text-primary text-sm font-bold mb-2 block tracking-widest">작품 갤러리</span>
+                        <h4 class="text-white font-black text-xl">디저트 카페 미니어처</h4>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="group relative overflow-hidden bg-black aspect-square">
+                    <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=600&auto=format&fit=crop" alt="협회 정기 전시회 출품작" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/50 to-transparent">
+                        <span class="text-primary text-sm font-bold mb-2 block tracking-widest">작품 전시</span>
+                        <h4 class="text-white font-black text-xl">제5회 정기 예술제 출품작</h4>
+                    </div>
+                </div>
+                <!-- Item 4 (Wide) -->
+                <div class="group relative overflow-hidden bg-black lg:col-span-2 aspect-[16/9] lg:aspect-[2/1]">
+                    <img src="https://images.unsplash.com/photo-1599422314077-f4dfdaa4cd09?q=80&w=800&auto=format&fit=crop" alt="자격증반 수강생 완성작" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black via-black/50 to-transparent">
+                        <span class="text-primary text-sm font-bold mb-2 block tracking-widest">자격증 과정</span>
+                        <h4 class="text-white font-black text-2xl md:text-3xl">전문가반 수강생 작품</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-primary relative overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
+            <div class="bg-white shadow-2xl flex flex-col md:flex-row">
+                <!-- Contact Info (Left) -->
+                <div class="md:w-2/5 bg-secondary p-12 text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-4xl font-black mb-4 tracking-tighter">출강 및 교육 문의</h3>
+                        <p class="text-gray-400 text-base mb-10 font-medium break-keep">
+                            기관, 학교, 기업 출강이나 자격증 과정에 대해 궁금한 점을 남겨주시면, 담당자가 확인 후 신속하게 연락드리겠습니다.
+                        </p>
+                        
+                        <div class="space-y-8">
+                            <div>
+                                <p class="text-sm text-primary font-bold mb-1">전화 문의</p>
+                                <p class="font-black text-3xl">0505-055-8111</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-primary font-bold mb-1">이메일</p>
+                                <p class="font-bold text-xl">contact@kmaa.or.kr</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-primary font-bold mb-1">협회 주소</p>
+                                <p class="font-bold text-lg leading-relaxed">서울특별시 중구 세종대로 00<br>미니어처타워 5층</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 pt-8 border-t border-gray-700 relative z-10">
+                        <p class="text-sm text-primary font-bold tracking-widest mb-2">고객센터 운영시간</p>
+                        <p class="text-lg font-bold">평일 10:00 - 16:00<br/><span class="text-sm text-gray-400 font-normal">(주말/공휴일 휴무)</span></p>
+                    </div>
+                </div>
+                
+                <!-- Inquiry Form (Right) -->
+                <div class="md:w-3/5 p-12">
+                    <h4 class="text-3xl font-black text-secondary mb-8 tracking-tighter">온라인 문의 작성</h4>
+                    <form id="inquiryForm" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-secondary mb-2">기관/소속명 <span class="text-primary">*</span></label>
+                                <input type="text" required class="w-full px-0 py-3 border-b-2 border-gray-300 focus:border-secondary outline-none transition-colors text-lg font-medium bg-transparent" placeholder="예) 한국학교">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-secondary mb-2">담당자 성함 <span class="text-primary">*</span></label>
+                                <input type="text" required class="w-full px-0 py-3 border-b-2 border-gray-300 focus:border-secondary outline-none transition-colors text-lg font-medium bg-transparent" placeholder="홍길동">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-secondary mb-2">연락처 <span class="text-primary">*</span></label>
+                                <input type="tel" required class="w-full px-0 py-3 border-b-2 border-gray-300 focus:border-secondary outline-none transition-colors text-lg font-medium bg-transparent" placeholder="010-0000-0000">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-secondary mb-2">문의 유형</label>
+                                <select class="w-full px-0 py-3 border-b-2 border-gray-300 focus:border-secondary outline-none transition-colors text-lg font-medium bg-transparent">
+                                    <option>기관/학교 출강 문의</option>
+                                    <option>기업 워크샵 문의</option>
+                                    <option>자격증 과정 문의</option>
+                                    <option>작품 주문 제작</option>
+                                    <option>기타</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <label class="block text-sm font-bold text-secondary mb-2">문의 내용 <span class="text-primary">*</span></label>
+                            <textarea required rows="4" class="w-full px-4 py-3 border-2 border-gray-200 focus:border-secondary outline-none transition-colors resize-none text-lg font-medium" placeholder="희망 일정, 대상 인원, 예산 등을 자유롭게 적어주세요."></textarea>
+                        </div>
+
+                        <div class="flex items-center pt-2">
+                            <input id="privacy" type="checkbox" required class="w-5 h-5 text-secondary border-gray-300 rounded-sm focus:ring-secondary accent-secondary">
+                            <label for="privacy" class="ml-3 font-bold text-gray-600 cursor-pointer">개인정보 수집 및 이용에 동의합니다.</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-secondary text-white font-black text-xl py-5 hover:bg-black transition-colors mt-4">
+                            문의글 접수하기 <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 border-b border-gray-800 pb-12">
+                <div class="md:col-span-2">
+                    <h2 class="text-3xl font-black text-white mb-6 tracking-tighter">한국미니어처아트협회</h2>
+                    <p class="text-base text-gray-400 leading-relaxed max-w-md font-medium break-keep">
+                        체계적인 교육과 다양한 창작 활동으로 대한민국 미니어처 아트의 기준을 만들어갑니다.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">바로가기</h4>
+                    <ul class="space-y-3 text-base font-medium text-gray-400">
+                        <li><a href="#about" class="hover:text-primary transition-colors">협회소개</a></li>
+                        <li><a href="#certification" class="hover:text-primary transition-colors">민간자격증 안내</a></li>
+                        <li><a href="#education" class="hover:text-primary transition-colors">기관/학교 출강</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition-colors">자료실 및 서식</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">고객센터</h4>
+                    <p class="text-2xl font-black text-primary mb-2">0505-055-8111</p>
+                    <p class="text-sm text-gray-400 mb-6 font-medium">평일 10:00 ~ 16:00<br>(주말/공휴일 휴무)</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-lg"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-lg"><i class="fa-solid fa-blog"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-lg"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4 font-medium">
+                <p>상호 한국미니어처아트협회 | 대표자 최지안 | 사업자등록번호 417-82-83995</p>
+                <p>&copy; 2026 한국미니어처아트협회. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Alert Box -->
+    <div id="customAlert" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm px-4">
+        <div class="bg-white p-8 max-w-sm w-full text-center transform scale-95 opacity-0 transition-all duration-200 border-t-4 border-secondary" id="alertBox">
+            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 text-secondary">
+                <i class="fa-solid fa-check text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-black text-secondary mb-3 tracking-tighter" id="alertTitle">알림</h3>
+            <p class="text-gray-600 mb-8 font-medium text-lg leading-relaxed break-keep" id="alertMessage">메시지 내용</p>
+            <button onclick="closeMessage()" class="w-full bg-secondary hover:bg-black text-white font-bold py-4 text-lg transition-colors">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Custom Message Box Logic
+        const customAlert = document.getElementById('customAlert');
+        const alertBox = document.getElementById('alertBox');
+        const alertMessage = document.getElementById('alertMessage');
+        const alertTitle = document.getElementById('alertTitle');
+
+        function showMessage(message, title = '알림') {
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+            customAlert.classList.remove('hidden');
+            customAlert.classList.add('flex');
+            setTimeout(() => {
+                alertBox.classList.remove('scale-95', 'opacity-0');
+                alertBox.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeMessage() {
+            alertBox.classList.remove('scale-100', 'opacity-100');
+            alertBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                customAlert.classList.add('hidden');
+                customAlert.classList.remove('flex');
+            }, 200);
+        }
+
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showMessage('문의가 성공적으로 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.', '접수 완료');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
